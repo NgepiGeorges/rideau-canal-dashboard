@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!-- AI Disclosure: Claude (Anthropic) was used to assist with writing this page. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rideau Canal Skateway · Live Monitoring</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="/vendor/chart.umd.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="eyebrow">National Capital Commission · Real-time monitoring</p>
+      <h1>Rideau Canal Skateway</h1>
+      <p class="sub">5-minute averages from IoT sensors · Azure IoT Hub → Stream Analytics → Cosmos DB</p>
+    </div>
+    <div class="overall" id="overall" role="status" aria-live="polite">
+      <span class="overall-label">Overall system status</span>
+      <span class="badge badge-none" id="overall-badge">Loading…</span>
+    </div>
+  </header>
+
+  <main>
+    <p class="refresh" id="refresh-info">Auto-refresh every 30 seconds</p>
+
+    <section class="cards" id="cards" aria-label="Location status">
+      <!-- 3 location cards are created by app.js -->
+    </section>
+
+    <section class="charts" aria-label="Historical trends">
+      <div class="chart-box">
+        <h2>Ice thickness · last hour</h2>
+        <p class="hint">Average per 5-minute window (cm). Safe ≥ 30 cm, Caution ≥ 25 cm.</p>
+        <canvas id="iceChart" height="240"></canvas>
+      </div>
+      <div class="chart-box">
+        <h2>Surface temperature · last hour</h2>
+        <p class="hint">Average per 5-minute window (°C). Safe ≤ −2 °C, Caution ≤ 0 °C.</p>
+        <canvas id="tempChart" height="240"></canvas>
+      </div>
+    </section>
+
+    <section class="legend" aria-label="Safety rules">
+      <h2>Safety rules</h2>
+      <ul>
+        <li><span class="badge badge-safe">Safe</span> Ice ≥ 30 cm and surface ≤ −2 °C</li>
+        <li><span class="badge badge-caution">Caution</span> Ice ≥ 25 cm and surface ≤ 0 °C</li>
+        <li><span class="badge badge-unsafe">Unsafe</span> All other conditions</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>CST8916 Final Project · Georges Ndongmo Ngepi</footer>
+  <script src="app.js"></script>
+</body>
+</html>
